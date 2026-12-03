@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<meta charset="utf-8" />
+<meta content="width=device-width, initial-scale=1" name="viewport" />
+<title>POLSA - spis pracowników</title>
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        background: #f1f5f9;
+        color: #152338;
+        font: 15px/1.5 system-ui, sans-serif
+    }
+
+    main {
+        max-width: 1280px;
+        margin: auto;
+        padding: 28px
+    }
+
+    header {
+        background: #142c49;
+        color: white;
+        border-radius: 16px;
+        padding: 32px
+    }
+
+    h1 {
+        font-size: 32px;
+        margin: 0
+    }
+
+    header p {
+        max-width: 850px
+    }
+
+    h2 {
+        font-size: 21px;
+        border-bottom: 1px solid #ccd7e4;
+        padding-bottom: 9px;
+        margin-top: 30px
+    }
+
+    h2 span {
+        float: right;
+        font-size: 15px;
+        color: #51657a
+    }
+
+    h3 {
+        font-size: 17px;
+        margin: 8px 0 4px
+    }
+
+    article {
+        background: white;
+        border: 1px solid #d5dfe9;
+        border-radius: 10px;
+        padding: 16px;
+        break-inside: avoid;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start
+    }
+
+    article p {
+        margin: 0 0 12px;
+        flex: 1
+    }
+
+    a {
+        color: #3863bd;
+        font-weight: 600
+    }
+
+    small,
+    .muted,
+    details {
+        color: #52657a;
+        font-size: 12px
+    }
+
+    details {
+        margin-top: 10px
+    }
+
+    summary {
+        cursor: pointer
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 12px
+    }
+
+    .toolbar {
+        display: flex;
+        gap: 12px;
+        margin: 20px 0;
+        flex-wrap: wrap
+    }
+
+    input,
+    button {
+        font: inherit;
+        padding: 12px;
+        border: 1px solid #bac9d8;
+        border-radius: 8px
+    }
+
+    input {
+        flex: 1;
+        min-width: 220px
+    }
+
+    button {
+        background: white;
+        cursor: pointer
+    }
+
+    section[hidden],
+    article[hidden] {
+        display: none
+    }
+
+    @media print {
+        body {
+            background: white
+        }
+
+        main {
+            padding: 0
+        }
+
+        header {
+            background: white;
+            color: black;
+            border: 1px solid #aaa
+        }
+
+        .toolbar {
+            display: none
+        }
+
+        .grid {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        h2 {
+            break-after: avoid
+        }
+
+        a {
+            color: black
+        }
+
+        details {
+            display: none
+        }
+    }
+
+    .employment {
+        font-weight: 650;
+        margin-bottom: 5px
+    }
+
+    .employment.confirmed {
+        color: #17643e
+    }
+
+    .employment.uncertain {
+        color: #8a5900
+    }
+
+    .email {
+        margin-top: 10px;
+        font-size: 13px;
+        overflow-wrap: anywhere
+    }
+
+    .email a:last-child {
+        font-size: 11px;
+        font-weight: 400
+    }
+
+    .contacts {
+        margin: 18px 0;
+        padding: 16px;
+        background: white;
+        border: 1px solid #d5dfe9;
+        border-radius: 10px
+    }
+
+    .contacts a {
+        overflow-wrap: anywhere
+    }
+
+    a[href^="mailto:"] {
+        color: #7c3aed
+    }
+
+    .email a:not([href^="mailto:"]),
+    .contacts a:not([href^="mailto:"]) {
+        color: #8290a0
+    }
+
+    footer {
+        margin-top: 32px;
+        padding-top: 12px;
+        border-top: 1px solid #ccd7e4
+    }
+
+    footer p {
+        margin: 4px 0
+    }
+</style>
+<main>
+    <header>
+        <h1>POLSA - spis pracowników</h1>
+        <p>Stan na 3.12.2026.</p>
+    </header>
+    <div class="contacts"><strong>Oficjalne skrzynki kontaktowe POLSA</strong>
+        <div>Sekretariat Gdańsk: <a href="mailto:sekretariat@polsa.gov.pl">sekretariat@polsa.gov.pl</a></div>
+        <div>Sekretariat Warszawa: <a
+                href="mailto:sekretariat.warszawa@polsa.gov.pl">sekretariat.warszawa@polsa.gov.pl</a></div>
+        <div>Sekretariat Rzeszów: <a href="mailto:sekretariat.rzeszow@polsa.gov.pl">sekretariat.rzeszow@polsa.gov.pl</a>
+        </div>
+        <div>Media: <a href="mailto:media@polsa.gov.pl">media@polsa.gov.pl</a></div>
+        <div>Badania i rozwój: <a href="mailto:dbi@polsa.gov.pl">dbi@polsa.gov.pl</a></div>
+        <div>Inspektor ochrony danych: <a href="mailto:iod@polsa.gov.pl">iod@polsa.gov.pl</a></div>
+    </div>
+    <div class="toolbar"><input aria-label="Szukaj" id="q"
+            placeholder="Szukaj nazwiska, stanowiska lub departamentu…" /><button onclick="window.print()">Drukuj /
+            zapisz PDF</button></div>
+    <p class="muted" id="count"></p>
+    <section>
+        <h2>Kierownictwo <span>2</span></h2>
+        <div class="grid">
+            <article>
+                <h3>Marta Wachowicz</h3>
+                <p>Prezes</p><a href="https://www.linkedin.com/in/marta-wachowicz-970568150" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Marcin Mazur</h3>
+                <p>Wiceprezes ds. bezpieczeństwa i obronności</p><a
+                    href="https://www.linkedin.com/in/marcin-mazur-polsa" rel="noopener" target="_blank">Profil LinkedIn
+                    ↗</a>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Departament Badań i Rozwoju <span>7</span></h2>
+        <div class="grid">
+            <article>
+                <h3>Monika Banaszek-Cymerman</h3>
+                <p>Dyrektor Departamentu Badań i Rozwoju</p><a
+                    href="https://www.linkedin.com/in/monika-banaszek-cymerman-160536199" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a
+                        href="mailto:Monika.Banaszek-Cymerman@polsa.gov.pl">Monika.Banaszek-Cymerman@polsa.gov.pl</a><br /><a
+                        href="https://polsa.gov.pl/wp-content/uploads/2023/07/POLSA_ISS_Koncepcje_eksperymentow_pismo_signed.pdf#page=1"
+                        rel="noopener" target="_blank">Źródło • 2023</a></div>
+            </article>
+            <article>
+                <h3>Zbigniew Burdzy</h3>
+                <p>Główny specjalista</p><a href="https://www.linkedin.com/in/zbigniew-burdzy-bb1a6b19a" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a
+                        href="mailto:zbigniew.burdzy@polsa.gov.pl">zbigniew.burdzy@polsa.gov.pl</a><br /><a
+                        href="https://polsa.gov.pl/projekty/peraspera/news/" rel="noopener" target="_blank">Źródło • bez
+                        daty</a></div>
+            </article>
+            <article>
+                <h3>Remi (Jeremiasz) Merkel</h3>
+                <p>Starszy specjalista</p><a href="https://www.linkedin.com/in/remi-jeremiasz-merkel-3769b2163"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a
+                        href="mailto:Jeremiasz.Merkel@polsa.gov.pl">Jeremiasz.Merkel@polsa.gov.pl</a><br /><a
+                        href="https://polsa.gov.pl/wydarzenia/konkurs-polsa/" rel="noopener" target="_blank">Źródło •
+                        2026</a></div>
+            </article>
+            <article>
+                <h3>Ida Matysek</h3>
+                <p>Starszy specjalista</p><a href="https://www.linkedin.com/in/ida-matysek" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a href="mailto:Ida.Matysek@polsa.gov.pl">Ida.Matysek@polsa.gov.pl</a><br /><a
+                        href="https://polsa.gov.pl/wydarzenia/stoisko-narodowe-podczas-space-tech-expo-europe-2026/"
+                        rel="noopener" target="_blank">Źródło • 2026</a></div>
+            </article>
+            <article>
+                <h3>Agata Czajkowska</h3>
+                <p>Starszy specjalista</p><a href="https://www.linkedin.com/in/agata-czajkowska-55b762315"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a
+                        href="mailto:Agata.Czajkowska@polsa.gov.pl">Agata.Czajkowska@polsa.gov.pl</a><br /><a
+                        href="https://polsa.gov.pl/wydarzenia/iac-2026-antalya-zaproszenie-na-stoisko-polsa/"
+                        rel="noopener" target="_blank">Źródło • 2026</a></div>
+            </article>
+            <article>
+                <h3>Adrianna Bochenska</h3>
+                <p>Główny specjalista</p><a href="https://www.linkedin.com/in/adrianna-bochenska" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Maciej Miernik</h3>
+                <p>Ekspert</p><a href="https://www.linkedin.com/in/maciej-miernik-23a81912a" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Departament Monitoringu Ziemi, Nawigacji i Łączności <span>14</span></h2>
+        <div class="grid">
+            <article>
+                <h3>Marcin Gałuszkiewicz</h3>
+                <p>Dyrektor Departamentu Monitoringu Ziemi, Nawigacji i Łączności</p><a
+                    href="https://www.linkedin.com/in/marcin-ga%C5%82uszkiewicz-023bb0135" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a
+                        href="mailto:marcin.galuszkiewicz@polsa.gov.pl">marcin.galuszkiewicz@polsa.gov.pl</a><br /><a
+                        href="https://www.ekoportal.gov.pl/fileadmin/user_upload/T1_Nowe_perspektywy_wykorzystania_zobrazowan_satelitarnych_dla_realizacji_zadan_administracji.pdf#page=39"
+                        rel="noopener" target="_blank">Źródło • 2018</a></div>
+            </article>
+            <article>
+                <h3>Jolanta Orlińska</h3>
+                <p>Kierownik Wydziału Obserwacji Ziemi</p><a
+                    href="https://www.linkedin.com/in/jolanta-orli%C5%84ska-1b4400a5" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a> · <a
+                    href="https://www.linkedin.com/in/jolanta-orli%C5%84ska-3b204a20a" rel="noopener"
+                    target="_blank">Drugi profil ↗</a>
+                <div class="email"><a
+                        href="mailto:jolanta.orlinska@polsa.gov.pl">jolanta.orlinska@polsa.gov.pl</a><br /><a
+                        href="https://ekoportal.gov.pl/fileadmin/user_upload/T_6_-_Narodowy_System_Informacji_Satelitarnej.pdf#page=26"
+                        rel="noopener" target="_blank">Źródło • 2021</a></div>
+            </article>
+            <article>
+                <h3>Col Rafał Borek, PhD Eng.</h3>
+                <p>Kierownik Wydziału Nawigacji i Łączności</p><a
+                    href="https://www.linkedin.com/in/col-rafa%C5%82-borek-phd-eng-98a817125" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Kamila Tamaka</h3>
+                <p>Kierownik Wydziału Monitoringu Bałtyku</p><a href="https://www.linkedin.com/in/kamila-tamaka"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Katarzyna Tylingo-Chmielewska</h3>
+                <p>Główny ekspert</p><a href="https://www.linkedin.com/in/katarzyna-tylingo-chmielewska-8076a333a"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Adam Waśniewski</h3>
+                <p>Główny specjalista</p><a href="https://www.linkedin.com/in/adam-wa%C5%9Bniewski-17239a22a"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Radosław Gurdak</h3>
+                <p>Ekspert</p><a href="https://www.linkedin.com/in/rados%C5%82aw-gurdak-175786394" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a
+                        href="mailto:radoslaw.gurdak@polsa.gov.pl">radoslaw.gurdak@polsa.gov.pl</a><br /><a
+                        href="https://reference-global.com/article/10.2478/mgrsd-2025-0016?tab=authors" rel="noopener"
+                        target="_blank">Źródło • 2025</a></div>
+            </article>
+            <article>
+                <h3>Krzysztof Grotkowski</h3>
+                <p>Główny specjalista</p><a href="https://www.linkedin.com/in/krzysztof988714711" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Ewelina Kaatz</h3>
+                <p>Ekspert</p><a href="https://www.linkedin.com/in/ewelina-kaatz-77a281345" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Krzysztof Stefaniuk</h3>
+                <p>Główny specjalista</p><a href="https://www.linkedin.com/in/krzysztof-stefaniuk-5004a121a"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Wojciech Cyran</h3>
+                <p>Główny specjalista</p><a href="https://www.linkedin.com/in/wojciech-cyran-3a3272b2" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Monika Mierczyk-Burke</h3>
+                <p>Główny specjalista</p><a href="https://www.linkedin.com/in/monika-mierczyk-burke-86634486"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a
+                        href="mailto:monika.mierczyk@polsa.gov.pl">monika.mierczyk@polsa.gov.pl</a><br /><a
+                        href="https://ptgeo.org.pl/wp-content/uploads/2018/09/OK-138.pdf#page=36" rel="noopener"
+                        target="_blank">Źródło • archiwalne</a></div>
+            </article>
+            <article>
+                <h3>Zuzanna K.</h3>
+                <p>Specjalista</p><a href="https://www.linkedin.com/in/zuzanna-k-84473320b" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Kamila Lis</h3>
+                <p>Główny specjalista</p><a href="https://www.linkedin.com/in/kamila-l-49708094" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Departament Bezpieczeństwa Kosmicznego <span>9</span></h2>
+        <div class="grid">
+            <article>
+                <h3>Mariusz Słonina</h3>
+                <p>p.o. Dyrektora Departamentu Bezpieczeństwa Kosmicznego</p><a
+                    href="https://www.linkedin.com/in/mslonina" rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Mikołaj Krużyński</h3>
+                <p>Główny specjalista</p><a href="https://www.linkedin.com/in/mkruzynski" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Mikołaj Karawacki</h3>
+                <p>Starszy specjalista</p><a href="https://www.linkedin.com/in/miko%C5%82aj-karawacki-29579741"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Patrycja Ignaczak</h3>
+                <p>Specjalista</p><a href="https://www.linkedin.com/in/patrycja-ignaczak-19b38555" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Paweł Kaszuba</h3>
+                <p>Analityk</p><a href="https://www.linkedin.com/in/pawe%C5%82-kaszuba-0427b8140" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Marcin Teofilewicz</h3>
+                <p>Główny specjalista</p><a href="https://www.linkedin.com/in/marcin-teofilewicz-b2a506184"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Kinga Lipińska</h3>
+                <p>Starszy specjalista</p><a href="https://www.linkedin.com/in/kinga-lipi%C5%84ska-340b45149"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Krzysztof Szyszka</h3>
+                <p>Ekspert</p><span class="muted">Brak zweryfikowanego adresu profilu</span>
+            </article>
+            <article>
+                <h3>Artur Makarewicz</h3>
+                <p>Główny specjalista, Kierownik, Ekspert</p><a
+                    href="https://www.linkedin.com/in/artur-makarewicz-91aa412b8" rel="noopener" target="_blank">Profil
+                    LinkedIn ↗</a>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Departament Współpracy Międzynarodowej <span>3</span></h2>
+        <div class="grid">
+            <article>
+                <h3>Tymoteusz Kraski</h3>
+                <p>Starszy specjalista</p><a href="https://www.linkedin.com/in/tymoteusz-kraski-32b9801b7"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a
+                        href="mailto:tymoteusz.kraski@polsa.gov.pl">tymoteusz.kraski@polsa.gov.pl</a><br /><a
+                        href="https://polsa.gov.pl/wydarzenia/misja-gospodarcza-na-litwe-oraz-vilnius-space-days-2026-6-8-maja-2026-nabor-do-3-kwietnia/"
+                        rel="noopener" target="_blank">Źródło • 2026</a></div>
+            </article>
+            <article>
+                <h3>dr Magdalena Skulimowska (PhD)</h3>
+                <p>Główny ekspert</p><a href="https://www.linkedin.com/in/dr-magdalena-skulimowska-phd-28204a18b"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Justyna Makulska</h3>
+                <p>Ekspert</p><a href="https://www.linkedin.com/in/justynamakulska" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a
+                        href="mailto:Justyna.Makulska@polsa.gov.pl">Justyna.Makulska@polsa.gov.pl</a><br /><a
+                        href="https://polsa.gov.pl/wydarzenia/stoisko-narodowe-podczas-space-tech-expo-europe-2026/"
+                        rel="noopener" target="_blank">Źródło • 2026</a></div>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Departament Edukacji <span>4</span></h2>
+        <div class="grid">
+            <article>
+                <h3>Anna Bukiewicz-Szul</h3>
+                <p>Ekspert</p><a href="https://www.linkedin.com/in/anna-bukiewicz-szul-529a7b205" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a
+                        href="mailto:anna.bukiewicz-szul@polsa.gov.pl">anna.bukiewicz-szul@polsa.gov.pl</a><br /><a
+                        href="https://polsa.gov.pl/wp-content/uploads/2026/04/REGULAMIN-KONKURSU_TEAM_POLAND2026-1.pdf#page=14"
+                        rel="noopener" target="_blank">Źródło • 2026</a></div>
+            </article>
+            <article>
+                <h3>Katarzyna Ziemnicka</h3>
+                <p>Starszy specjalista</p><a href="https://www.linkedin.com/in/katarzyna-ziemnicka-26708a2b6"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a
+                        href="mailto:katarzyna.ziemnicka@polsa.gov.pl">katarzyna.ziemnicka@polsa.gov.pl</a><br /><a
+                        href="https://polsa.gov.pl/niepublikowane/wielki-final/" rel="noopener" target="_blank">Źródło •
+                        2025</a></div>
+            </article>
+            <article>
+                <h3>Patrycja Karwowska</h3>
+                <p>Główny specjalista</p><a href="https://www.linkedin.com/in/patrycja-karwowska-708637138"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Agnieszka Furtak</h3>
+                <p>Starszy specjalista</p><a href="https://www.linkedin.com/in/agnieszka-furtak-300b93255"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Departament Obsługi Prawnej i Prawa Kosmicznego <span>5</span></h2>
+        <div class="grid">
+            <article>
+                <h3>Patryk Styn</h3>
+                <p>Prawnik</p><a href="https://www.linkedin.com/in/patryk-styn-a34a3a162" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Mariusz Beliniak</h3>
+                <p>Radca prawny</p><a href="https://www.linkedin.com/in/mariusz-beliniak-193826222" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Hanna Tylutka</h3>
+                <p>Radca prawny</p><a href="https://www.linkedin.com/in/hanna-tylutka-42ab0314b" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Paulina Żywicka</h3>
+                <p>Radca prawny</p><a href="https://www.linkedin.com/in/paulinazywicka" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article><small class="employment uncertain">Zatrudnienie niepewne</small>
+                <h3>Iwona Kusio-Szalak</h3>
+                <p>Dyrektor - wynik ostatniego naboru</p><span class="muted">Brak zweryfikowanego adresu profilu</span>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Departament Finansowo-Ekonomiczny <span>2</span></h2>
+        <div class="grid">
+            <article>
+                <h3>Michał Długokęcki</h3>
+                <p>Dyrektor Departamentu Finansowo-Ekonomicznego</p><a
+                    href="https://www.linkedin.com/in/michal-dlugokecki" rel="noopener" target="_blank">Profil LinkedIn
+                    ↗</a>
+            </article>
+            <article>
+                <h3>Monika Oracz</h3>
+                <p>Ekspert</p><a href="https://www.linkedin.com/in/monika-oracz-6b7158199" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Departament Programów <span>0</span></h2>
+        <div class="grid">
+            <p class="muted">Nie ustalono obsady.</p>
+        </div>
+    </section>
+    <section>
+        <h2>Biuro Organizacyjne / administracja i IT <span>7</span></h2>
+        <div class="grid">
+            <article>
+                <h3>Marzena Brzychcy</h3>
+                <p>Dyrektor Biura Organizacyjnego</p><span class="muted">Brak zweryfikowanego adresu profilu</span>
+            </article>
+            <article>
+                <h3>Iwona Łopacińska</h3>
+                <p>Główny specjalista ds. zamówień publicznych</p><a
+                    href="https://www.linkedin.com/in/iwona-%C5%82opaci%C5%84ska-07b3671b9" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Agnieszka Franczak</h3>
+                <p>Kierownik IT, Ekspert IT</p><a href="https://www.linkedin.com/in/agnieszka-franczak-092747240"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Paweł Żmudzki</h3>
+                <p>Starszy specjalista IT</p><a href="https://www.linkedin.com/in/pawe%C5%82-%C5%BCmudzki-990686197"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Jarosław Kryłowicz</h3>
+                <p>Ekspert IT</p><a href="https://www.linkedin.com/in/jaros%C5%82aw-kry%C5%82owicz-2895a220b"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Krzysztof Pakulski</h3>
+                <p>Informatyk</p><a href="https://www.linkedin.com/in/krzysztof-pakulski-74aa65268" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Weronika Przybył</h3>
+                <p>Software Engineer</p><a href="https://www.linkedin.com/in/weronika-przybyl" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Biuro Prezesa / komunikacja i promocja <span>6</span></h2>
+        <div class="grid">
+            <article>
+                <h3>Monika Balcerzak</h3>
+                <p>Ekspert</p><a href="https://www.linkedin.com/in/monika-balcerzak-pr" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Oliwia Łysień</h3>
+                <p>Specjalista ds. grafiki</p><a href="https://www.linkedin.com/in/oliwia-%C5%82ysie%C5%84-a4391a3a4"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Anna Józefowicz</h3>
+                <p>Główny specjalista ds. polityki informacyjnej</p><a
+                    href="https://www.linkedin.com/in/anna-jozefowicz" rel="noopener" target="_blank">Profil LinkedIn
+                    ↗</a>
+            </article>
+            <article>
+                <h3>Katarzyna Cieślik-Stefaniuk</h3>
+                <p>Główny specjalista, Kierownik projektu</p><a
+                    href="https://www.linkedin.com/in/katarzyna-cie%C5%9Blik" rel="noopener" target="_blank">Profil
+                    LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Monika Stachoń, PhD</h3>
+                <p>Ekspert ds. analiz strategicznych</p><a
+                    href="https://www.linkedin.com/in/monika-stacho%C5%84-phd-647239243" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Katarzyna Karpiuk</h3>
+                <p>Ekspert ds. komunikacji strategicznej</p><a
+                    href="https://www.linkedin.com/in/katarzyna-karpiuk-88939422" rel="noopener" target="_blank">Profil
+                    LinkedIn ↗</a>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Oddział terenowy w Rzeszowie <span>1</span></h2>
+        <div class="grid">
+            <article>
+                <h3>Michał Pilecki</h3>
+                <p>Kierownik oddziału terenowego</p><a href="https://www.linkedin.com/in/micha%C5%82-pilecki-16809a4"
+                    rel="noopener" target="_blank">Profil LinkedIn ↗</a>
+                <div class="email"><a href="mailto:michal.pilecki@polsa.gov.pl">michal.pilecki@polsa.gov.pl</a><br /><a
+                        href="https://polsa.gov.pl/wp-content/uploads/2025/11/Regulamin-wspolpracy-z-Ekspertami-POLSA.pdf#page=25"
+                        rel="noopener" target="_blank">Źródło • 2025</a></div>
+            </article>
+        </div>
+    </section>
+    <section>
+        <h2>Nieustalony departament <span>5</span></h2>
+        <div class="grid">
+            <article>
+                <h3>Kasia Celmer</h3>
+                <p>Główny specjalista</p><a href="https://www.linkedin.com/in/kasia-celmer-6678a722b" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article><small class="employment uncertain">Zatrudnienie niepewne</small>
+                <h3>Joanna Nagel</h3>
+                <p>Starszy specjalista</p><a href="https://www.linkedin.com/in/joanna-nagel-a5b819259" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article><small class="employment uncertain">Zatrudnienie niepewne</small>
+                <h3>Norbert Stramel</h3>
+                <p>Główny specjalista ds. administracji</p><a
+                    href="https://www.linkedin.com/in/norbert-stramel-0a6a32358" rel="noopener" target="_blank">Profil
+                    LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Mariusz Kołodziejczyk</h3>
+                <p>Ekspert</p><a href="https://www.linkedin.com/in/mariusz-ko%C5%82odziejczyk-a1b646183" rel="noopener"
+                    target="_blank">Profil LinkedIn ↗</a>
+            </article>
+            <article>
+                <h3>Marek Moszyński</h3>
+                <p>Ekspert / były wiceprezes</p><span class="muted">Brak zweryfikowanego adresu profilu</span>
+            </article>
+        </div>
+    </section>
+    <footer>
+        <p class="muted">Źródła: <a
+                href="https://www.linkedin.com/company/polska-agencja-kosmiczna/people/">LinkedIn</a>, <a
+                href="https://polsa.gov.pl/o-polsa/struktura-organizacyjna/">struktura POLSA</a> i inne publicznie
+            dostępne dane z internetu.</p>
+
+        <p class="muted">© Zuzanna Dybcio 2026</p>
+    </footer>
+</main>
+<script>const q = document.querySelector('#q'); function filter() { let n = 0; let v = q.value.toLocaleLowerCase('pl'); document.querySelectorAll('section').forEach(s => { let m = 0; s.querySelectorAll('article').forEach(a => { let ok = (s.querySelector('h2').textContent + ' ' + a.textContent).toLocaleLowerCase('pl').includes(v); a.hidden = !ok; if (ok) { m++; n++ } }); s.hidden = !!v && !m }); document.querySelector('#count').textContent = 'Widoczne rekordy: ' + n } q.addEventListener('input', filter); filter()</script>
+
+</html>
